@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20 Ushtrime Përgatitore për Hiking</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --primary: #2d6a4f;
+      --primary-dark: #1b4332;
+      --accent: #52b788;
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2ec;
+      --shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 3rem 1.5rem 2.5rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.1rem;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      opacity: 0.92;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-media {
+      width: 100%;
+      height: 220px;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem;
+    }
+
+    .card-media img,
+    .card-media svg {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .card-body {
+      padding: 1.25rem 1.35rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.65rem;
+      background-color: #e6f4ea;
+      color: var(--primary-dark);
+    }
+
+    .badge.stabilitet { background-color: #e0f2fe; color: #0369a1; }
+    .badge.kardio { background-color: #fef3c7; color: #b45309; }
+    .badge.shtrirje { background-color: #f3e8ff; color: #6b21a8; }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .card-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+    }
+
+    .schedule-box {
+      margin-top: 3rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .schedule-box h2 {
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.85rem;
+    }
+
+    .schedule-box ul {
+      padding-left: 1.25rem;
+      color: var(--muted);
+    }
+
+    .schedule-box li {
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>20 Ushtrime Përgatitore për Hiking</h1>
+    <p>Udhëzues vizual me përshkrime të qarta për forcimin e këmbëve, stabilitetin e trupit, qëndrueshmërinë kardiovaskulare dhe rikuperimin pas ecjeve malore.</p>
+  </header>
+
+  <main class="container">
+    <div class="filters" role="group" aria-label="Filtro ushtrimet sipas kategorisë">
+      <button class="filter-btn active" data-filter="all">Të gjitha (20)</button>
+      <button class="filter-btn" data-filter="forca">Forca e Këmbëve (7)</button>
+      <button class="filter-btn" data-filter="stabilitet">Stabilitet &amp; Balancë (5)</button>
+      <button class="filter-btn" data-filter="kardio">Kardio (3)</button>
+      <button class="filter-btn" data-filter="shtrirje">Shtrirje &amp; Rikuperim (5)</button>
+    </div>
+
+    <section class="grid" id="exerciseGrid">
+
+      <!-- 1. Squats -->
+      <article class="card" data-category="forca">
+        <div class="card-media">
+          <img src="https://spotebi.com/wp-content/uploads/2014/10/squat-exercise-illustration.jpg" alt="Ilustrim i ushtrimit Squats" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="badge forca">Forca e Këmbëve</span>
+          <h2 class="card-title">1. Squats (Ulje-ngritje)</h2>
+          <p class="card-desc">Forcojnë kuadricepsin, vithet dhe pjesën e pasme të kofshës. Qëndro me këmbët sa gjerësia e shpatullave, shty vithet mbrapa me shpinën drejt dhe gjunjët në linjë me gishtat e këmbëve.</p>
+          <div class="card-meta">3 seri × 10–12 përsëritje</div>
+        </div>
+      </article>
+
+      <!-- 2. Reverse Lunges -->
+      <article class="card" data-category="forca">
+        <div class="card-media">
+          <img src="https://www.gofitnessplan.com/images/exercises/mixed/backward-lunges.jpg" alt="Ilustrim i ushtrimit Reverse Lunges" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="badge forca">Forca e Këmbëve</span>
+          <h2 class="card-title">2. Reverse Lunges (Hapje mbrapa)</h2>
+          <p class="card-desc">Hidh një hap të madh mbrapa dhe ule gjurin e pasmë drejt dyshemesë derisa të dy gjunjët të formojnë kënd 90 gradë. Shumë i dobishëm për ekuilibër dhe mbrojtjen e gjunjëve.</p>
+          <div class="card-meta">3 seri × 10 përsëritje për këmbë</div>
+        </div>
+      </article>
+
+      <!-- 3. Side Lunges -->
+      <article class="card" data-category="forca">
+        <div class="card-media">
+          <img src="https://spotebi.com/wp-content/uploads/2015/01/side-lunge-exercise-illustration.jpg" alt="Ilustrim i ushtrimit Side Lunges" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="badge forca">Forca e Këmbëve</span>
+          <h2 class="card-title">3. Side Lunges (Hapje anash)</h2>
+          <p class="card-desc">Hidh një hap të gjerë anash, përkul gjurin e asaj këmbe duke mbajtur këmbën tjetër të drejtë. Ndihmon për lëvizje dhe stabilitet anësor në terrene të pjerrëta ose me gurë.</p>
+          <div class="card-meta">3 seri × 8–10 përsëritje për anë</div>
+        </div>
+      </article>
+
+      <!-- 4. Step-ups -->
+      <article class="card" data-category="forca">
+        <div class="card-media">
+          <img src="https://www.repcountapp.com/images/exercises/step-ups.jpg" alt="Ilustrim i ushtrimit Step-ups" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="badge forca">Forca e Këmbëve</span>
+          <h2 class="card-title">4. Step-ups (Ngjitje mbi stol/shkallë)</h2>
+          <p class="card-desc">Vendos njërën këmbë plotësisht mbi një stol ose shkallë të qëndrueshme, ngrihu lart duke shtyrë me thembrën e këmbës së sipërme dhe zbrit me kontroll.</p>
+          <div class="card-meta">3 seri × 10–12 përsëritje për këmbë</div>
+        </div>
+      </article>
+
+      <!-- 5. Bulgarian Split Squat -->
+      <article class="card" data-category="forca">
+        <div class="card-media">
+          <img src="https://spotebi.com/wp-content/uploads/2015/05/bulgarian-split-squat-exercise-illustration.jpg" alt="Il
